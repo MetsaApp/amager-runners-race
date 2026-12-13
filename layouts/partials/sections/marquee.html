@@ -1,7 +1,7 @@
 {{- $t := .t -}}
 {{- $lang := .lang -}}
 {{- $p := .site.Params -}}
-{{- $starts := where (index .site.Data.schedule "rows") "kind.en" "Start" -}}
+{{- $starts := where (index hugo.Data.schedule "rows") "kind.en" "Start" -}}
 {{- $marqueeDate := dateFormat "02 · 01 · 2006" $p.eventDate -}}
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">

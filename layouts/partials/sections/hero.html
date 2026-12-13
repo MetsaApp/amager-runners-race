@@ -24,7 +24,7 @@
     <div class="hero-bottom">
       <dl class="hero-meta">
         <div><dt>{{ $t.hero.metaDate }}</dt><dd>{{ dateFormat "02.01.2006" $p.eventDate }}</dd></div>
-        {{- $starts := where (index .site.Data.schedule "rows") "kind.en" "Start" -}}
+        {{- $starts := where (index hugo.Data.schedule "rows") "kind.en" "Start" -}}
         {{- $lastStart := index $starts (sub (len $starts) 1) -}}
         <div><dt>{{ $t.hero.metaStart }}</dt><dd>{{ $lastStart.time }}</dd></div>
         <div><dt>{{ $t.hero.metaWhere }}</dt><dd>{{ $p.location }}</dd></div>

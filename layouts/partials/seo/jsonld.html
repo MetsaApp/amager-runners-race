@@ -1,5 +1,5 @@
 {{- $p := .Site.Params -}}
-{{- $starts := where (index .Site.Data.schedule "rows") "kind.en" "Start" -}}
+{{- $starts := where (index hugo.Data.schedule "rows") "kind.en" "Start" -}}
 {{- $firstStart := (index $starts 0).time -}}
 {{- $startISO := printf "%sT%s:00+02:00" $p.eventDate $firstStart -}}
 {{- $endISO := printf "%sT%s:00+02:00" $p.eventDate $p.eventEndTime -}}
@@ -35,8 +35,8 @@
         )
         "geo" (dict
           "@type" "GeoCoordinates"
-          "latitude" (index (index .Site.Data.route.points 0) 1)
-          "longitude" (index (index .Site.Data.route.points 0) 0)
+          "latitude" (index (index hugo.Data.route.points 0) 1)
+          "longitude" (index (index hugo.Data.route.points 0) 0)
         )
       )
       "organizer" (dict
